@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="毎日少しずつ、自分だけの日本語辞典を育てる語彙記録アプリ。">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <title>GOROKU — 自分だけの語彙辞典</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="GOROKU ホーム"><span class="brand-mark">語</span><span>GOROKU</span></a>
+      <button class="icon-button" id="theme-toggle" aria-label="テーマを切り替える" title="テーマを切り替える">☾</button>
+    </header>
+
+    <main id="main-content">
+      <section class="page active" id="page-home" aria-labelledby="home-heading">
+        <div class="hero">
+          <p class="eyebrow" id="today-label"></p>
+          <h1 id="home-heading">言葉を、<br>ひとつずつ。</h1>
+          <p class="hero-copy">今日の出会いを、自分だけの辞典に。</p>
+          <button class="primary-button" data-action="new">＋ 言葉を登録する</button>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card"><span class="summary-number" id="total-count">0</span><span>収録語</span></article>
+          <article class="summary-card"><span class="summary-number" id="month-count">0</span><span>今月の言葉</span></article>
+        </div>
+        <section class="section-block anniversary-section"><div class="section-heading"><h2>過去の今日の言葉</h2><span class="date-label" id="anniversary-label"></span></div><div id="anniversary-list" class="recent-list"></div></section>
+        <section class="section-block">
+          <div class="section-heading"><h2>最近の言葉</h2><button class="text-button" data-page="shelf">すべて見る →</button></div>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-shelf" aria-labelledby="shelf-heading">
+        <div class="page-heading"><p class="eyebrow">MY COLLECTION</p><h1 id="shelf-heading">本棚</h1><p class="muted">集めた言葉を、いつでも見返せます。</p></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="言葉・意味・例文を検索" autocomplete="off"><button id="clear-search" aria-label="検索を消去" hidden>×</button></label>
+        <div class="toolbar"><div class="segmented" role="group" aria-label="表示形式"><button class="selected" data-view="cards">カード</button><button data-view="list">辞書</button></div><select id="sort-select" aria-label="並び替え"><option value="newest">新しい順</option><option value="oldest">古い順</option><option value="kana">五十音順</option></select></div>
+        <p id="result-count" class="result-count"></p>
+        <div id="word-list" class="word-list cards-view"></div>
+        <div id="empty-state" class="empty-state" hidden><span>栞</span><h2>本棚はまだ空です</h2><p>気になった言葉を、最初の一冊に。</p><button class="primary-button" data-action="new">言葉を登録する</button></div>
+      </section>
+
+      <section class="page" id="page-review" aria-labelledby="review-heading">
+        <div class="page-heading"><p class="eyebrow">TAKE A MOMENT</p><h1 id="review-heading">復習</h1><p class="muted">言葉から、意味を思い出してみましょう。</p></div>
+        <div class="review-mode-switch segmented" role="group" aria-label="復習モード"><button class="selected" data-review-mode="meaning">意味を思い出す</button><button data-review-mode="ruby">ルビを当てる</button></div>
+        <div id="review-card" class="review-card"></div>
+      </section>
+
+      <section class="page" id="page-stats" aria-labelledby="stats-heading">
+        <div class="page-heading"><p class="eyebrow">YOUR JOURNEY</p><h1 id="stats-heading">記録と設定</h1></div>
+        <section class="section-block stats-section"><h2>語彙の記録</h2><p class="stat-total"><strong id="stats-total">0</strong>語を収録</p><h3>月ごとの登録数</h3><div id="monthly-chart" class="chart" aria-label="月別登録数"></div><h3>年ごとの登録数</h3><div id="yearly-chart" class="chart" aria-label="年別登録数"></div></section>
+        <section class="section-block pdf-section"><h2>紙の辞書にする</h2><p class="muted">五十音順に整えた辞書を、印刷・PDF保存できます。</p><label class="setting-row pdf-scope-label"><span>収録範囲</span><select id="pdf-scope"><option value="all">全件</option></select></label><button class="primary-button" id="export-pdf">PDF辞書を作成</button><p class="fine-print">印刷画面で「PDFとして保存」を選ぶと、ファイルとして保存できます。</p></section>
+        <section class="section-block settings-section"><h2>データと表示</h2><p id="backup-reminder" class="backup-reminder"></p><div class="setting-row"><span>表示テーマ</span><select id="theme-select"><option value="light">ライト</option><option value="dark">ダーク</option></select></div><button class="setting-button" id="export-json">JSONをバックアップ</button><button class="setting-button" id="export-csv">CSVを書き出す</button><label class="setting-button file-button">JSONから復元<input id="import-file" type="file" accept="application/json,.json" hidden></label><p id="backup-error" class="form-error" role="alert"></p><p class="fine-print">データはこの端末のブラウザ内に保存されます。定期的にバックアップを保存してください。</p></section>
+        <section class="section-block about-section"><h2>GOROKUについて</h2><p class="fine-print">ホーム画面への追加とオフライン利用には、HTTPSで公開された環境が必要です。</p><a class="readme-link" href="README.md">使い方・導入方法 →</a></section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="メインメニュー">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>ホーム</small></button>
+      <button class="nav-item" data-action="new"><span>＋</span><small>登録</small></button>
+      <button class="nav-item" data-page="shelf"><span>▤</span><small>本棚</small></button>
+      <button class="nav-item" data-page="review"><span>◉</span><small>復習</small></button>
+      <button class="nav-item" data-page="stats"><span>◷</span><small>記録</small></button>
+    </nav>
+  </div>
+  <div id="print-document" aria-hidden="true"></div>
+
+  <dialog id="word-dialog" class="sheet-dialog"><form id="word-form" method="dialog">
+    <div class="dialog-handle"></div><div class="dialog-heading"><div><p class="eyebrow" id="form-eyebrow">NEW ENTRY</p><h2 id="form-title">言葉を登録</h2></div><button type="button" class="icon-button close-dialog" aria-label="閉じる">×</button></div>
+    <input type="hidden" id="word-id">
+    <label class="field"><span>言葉 <b>必須</b></span><input id="word" required maxlength="120" placeholder="例：木漏れ日"></label>
+    <label class="field"><span>ルビ <b>必須</b></span><input id="ruby" required maxlength="120" placeholder="例：こもれび"></label>
+    <label class="field"><span>意味 <b>必須</b></span><textarea id="meaning" required rows="3" maxlength="3000" placeholder="言葉の意味を記録"></textarea></label>
+    <button type="button" class="text-button detail-toggle" id="detail-toggle">＋ 詳細項目を追加</button>
+    <div id="optional-fields" hidden>
+      <label class="field"><span>似た言葉</span><input id="synonyms" maxlength="500"></label>
+      <label class="field"><span>対義語</span><input id="antonyms" maxlength="500"></label>
+      <label class="field"><span>例文</span><textarea id="example" rows="2" maxlength="3000"></textarea></label>
+      <label class="field"><span>備考</span><textarea id="note" rows="2" maxlength="3000"></textarea></label>
+    </div>
+    <label class="field"><span>登録日</span><input id="entry-date" type="date" required></label>
+    <p id="form-error" class="form-error" role="alert"></p>
+    <button class="primary-button submit-button" type="submit">保存する</button>
+  </form></dialog>
+
+  <dialog id="detail-dialog" class="sheet-dialog"><div class="dialog-handle"></div><div class="dialog-heading"><p class="eyebrow">YOUR WORD</p><button type="button" class="icon-button close-dialog" aria-label="閉じる">×</button></div><div id="detail-content"></div><div class="detail-actions"><button id="edit-word" class="secondary-button">編集</button><button id="delete-word" class="danger-button">削除</button></div></dialog>
+  <dialog id="import-dialog" class="sheet-dialog"><div class="dialog-handle"></div><div class="dialog-heading"><div><p class="eyebrow">RESTORE DATA</p><h2>JSONから復元</h2></div><button type="button" class="icon-button close-dialog" aria-label="閉じる">×</button></div><p id="import-summary" class="muted"></p><p class="fine-print">追加では現在の記録を残し、同じIDは読み飛ばします。置換では現在の記録がすべて入れ替わります。</p><button class="primary-button import-choice" id="import-add">現在のデータに追加</button><button class="danger-button import-choice" id="import-replace">置き換えて復元</button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

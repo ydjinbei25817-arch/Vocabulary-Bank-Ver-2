@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="118" fill="#3f6555"/>
+  <path d="M115 126h282v27H115zm0 67h282v27H115zm0 67h282v27H115zm0 67h282v27H115z" fill="#f5f2eb" opacity=".24"/>
+  <text x="256" y="313" text-anchor="middle" font-size="218" font-family="serif" font-weight="600" fill="#fffefa">語</text>
+</svg>

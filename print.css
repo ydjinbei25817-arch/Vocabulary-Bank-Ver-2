@@ -1,0 +1,29 @@
+@page{size:A5 portrait;margin:17mm 15mm 18mm}
+@media print{
+  html,body{min-height:0!important;background:#fff!important;color:#1d211e!important}
+  body>.app-shell,body>dialog,body>#toast{display:none!important}
+  body>#print-document{display:block!important;color:#1d211e!important;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif!important;font-size:9.5pt;line-height:1.75}
+  #print-document *{box-sizing:border-box}
+  .pdf-cover{height:calc(210mm - 35mm);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always;break-after:page}
+  .pdf-cover-kicker{font:600 8pt sans-serif;letter-spacing:.24em;color:#526a5c;margin-bottom:20mm}
+  .pdf-cover h1{font-size:31pt;font-weight:500;letter-spacing:.15em;margin:0}
+  .pdf-cover-subtitle{font-size:11pt;color:#536057;margin:8mm 0 0}
+  .pdf-cover-rule{width:22mm;border-top:1px solid #8f9d92;margin:12mm 0}
+  .pdf-cover-meta{font:9pt sans-serif;color:#59615b;line-height:2}
+  .pdf-intro{page-break-after:always;break-after:page}
+  .pdf-intro h2{font-size:17pt;font-weight:500;border-bottom:1px solid #cbd3cd;padding-bottom:3mm}
+  .pdf-intro p{margin:4mm 0}
+  .pdf-toc{columns:2;column-gap:9mm;margin-top:8mm}
+  .pdf-toc span{display:block;break-inside:avoid}
+  .pdf-kana-heading{font-size:17pt;font-weight:500;letter-spacing:.12em;border-bottom:1px solid #9ba99e;padding:0 0 2mm;margin:0 0 5mm;break-after:avoid}
+  .pdf-kana-section{margin:0 0 8mm}
+  .pdf-word{break-inside:avoid;page-break-inside:avoid;border-bottom:1px solid #d7ddd8;padding:0 0 5mm;margin:0 0 5mm}
+  .pdf-word h3{font-size:15pt;font-weight:600;margin:0;line-height:1.45}
+  .pdf-word-ruby{font-size:9pt;color:#58645c;margin:1mm 0 2mm}
+  .pdf-word-date{font:8pt sans-serif;color:#6c746e}
+  .pdf-word-field{margin-top:2mm}
+  .pdf-word-label{font:600 7pt sans-serif;letter-spacing:.1em;color:#53685a;margin-right:2mm}
+  .pdf-word-text{white-space:pre-wrap;overflow-wrap:anywhere}
+  .pdf-running-footer{position:fixed;right:0;bottom:-13mm;left:0;border-top:1px solid #cbd3cd;padding-top:2mm;font:7pt sans-serif;color:#667067;display:flex;justify-content:space-between}
+  .pdf-page-number:after{content:counter(page)}
+}
